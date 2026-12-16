@@ -223,7 +223,7 @@ public static class Builder {
 			return this;
 		}
 
-		public Tarefa build() {
+		public Tarefa build() throws TarefaInvalidaException {
 			Tarefa tarefa = new Tarefa();
 			tarefa.id = this.id;
 			tarefa.nome = this.nome;
@@ -235,6 +235,13 @@ public static class Builder {
 			tarefa.vencimentoUnidade = this.vencimentoUnidade;
 			tarefa.dataUltimaManutencao = this.dataUltimaManutencao;
 			tarefa.unidadeUltimaManutencao = this.unidadeUltimaManutencao;
+
+			try {
+				// Verificar validade
+				tarefa.getVencimentoStrategy();
+			} catch (TarefaInvalidaException e) {
+				throw e;
+			}
 			return tarefa;
 		}
 	}
