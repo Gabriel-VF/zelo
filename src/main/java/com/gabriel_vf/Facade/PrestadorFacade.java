@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 
 import com.gabriel_vf.DatabaseConnection;
+import com.gabriel_vf.Models.Bem;
 import com.gabriel_vf.Models.Prestador;
 
 import jakarta.persistence.EntityManager;
@@ -65,5 +66,13 @@ public class PrestadorFacade implements Facade<Prestador> {
 		}
 
 		return prestadoresProximos;
+	}
+
+	@Override
+	public void listar() {
+		List<Prestador> l = getAll();
+		for (int i = 0; i < l.size(); i++) {
+			System.out.println("  > Tarefa " + i + ": " + l.get(i));
+		}
 	}
 }
