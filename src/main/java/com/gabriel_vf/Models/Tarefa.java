@@ -4,8 +4,6 @@ import java.time.LocalDate;
 
 import javax.naming.OperationNotSupportedException;
 
-import org.hibernate.annotations.ValueGenerationType;
-
 import com.gabriel_vf.Exceptions.TarefaInvalidaException;
 import com.gabriel_vf.Strategy.VencimentoPorTempo;
 import com.gabriel_vf.Strategy.VencimentoPorUnidade;
@@ -146,7 +144,7 @@ public class Tarefa {
 			throw new TarefaInvalidaException("Tarefa não tem nenhum vencimento");
 		}
 
-		return new VencimentoPorUnidade(regraDias);
+		return new VencimentoPorUnidade();
 	}
 
 	public StatusVencimento avaliar() throws TarefaInvalidaException {
