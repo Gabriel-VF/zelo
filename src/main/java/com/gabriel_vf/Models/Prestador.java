@@ -1,5 +1,14 @@
 package com.gabriel_vf.Models;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "prestador")
 public class Prestador {
 	public int getId() {
 		return id;
@@ -37,8 +46,8 @@ public class Prestador {
 		this.longitude = longitude;
 	}
 
-	public void setNotaMedia(double notaMedia) {
-		this.notaMedia = notaMedia;
+	public void setNota(double nota) {
+		this.nota = nota;
 	}
 
 	public String getTelefone() {
@@ -53,8 +62,8 @@ public class Prestador {
 		return longitude;
 	}
 
-	public double getNotaMedia() {
-		return notaMedia;
+	public double getNota() {
+		return nota;
 	}
 
 	public boolean isFavorito() {
@@ -65,12 +74,15 @@ public class Prestador {
 		this.favorito = favorito;
 	}
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
+	@Column(nullable = false, unique = true)
 	private String nome;
 	private String categoria;
 	private String telefone;
 	private String latitude;
 	private String longitude;
-	private double notaMedia;
+	private double nota;
 	private boolean favorito;
 }

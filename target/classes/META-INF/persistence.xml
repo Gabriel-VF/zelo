@@ -6,7 +6,8 @@
 
     <persistence-unit name="zeloPU" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
-        <class>com.gabriel_vf.Models.TestEntity</class>
+        <class>com.gabriel_vf.Models.Prestador</class>
+        <class>com.gabriel_vf.Models.Tarefa</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost/zelo"/>
