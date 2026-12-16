@@ -16,6 +16,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
@@ -36,6 +38,9 @@ public class Tarefa {
 	private double vencimentoUnidade;
 	private LocalDate dataUltimaManutencao;
 	private double unidadeUltimaManutencao;
+	@ManyToOne()
+	@JoinColumn(name = "bem_id")
+	private Bem bem;
 
 	public Tarefa() {
 
