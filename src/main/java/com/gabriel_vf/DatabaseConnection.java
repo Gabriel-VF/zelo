@@ -12,6 +12,12 @@ public final class DatabaseConnection {
 		return em;
 	}
 
+	public static void save(Object o) {
+		em.getTransaction().begin();
+		em.persist(o);
+		em.getTransaction().commit();
+	}
+
 	public static void closeConnection() {
 		emf.close();
 		em.close();
