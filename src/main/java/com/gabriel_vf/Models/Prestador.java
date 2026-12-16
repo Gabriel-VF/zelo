@@ -76,6 +76,10 @@ public class Prestador {
 		this.favorito = favorito;
 	}
 
+	public void toggleFavorito() {
+		this.favorito = !this.favorito;
+	}
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
