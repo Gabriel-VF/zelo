@@ -122,9 +122,18 @@ public class Tarefa {
 			throw new OperationNotSupportedException(
 					"Tentativa de atualizar data de vencimento, mas tarefa não tem uma!");
 		}
-		this.dataVencimento = this.dataVencimento.plusDays(regraDias);
+		this.dataVencimento = LocalDate.now().plusDays(regraDias);
 		this.setVencimentoUnidade(regraUnidade);
 		return this.dataVencimento;
+	}
+
+	public double updateVencimentoUnidade() throws OperationNotSupportedException {
+		if (this.unidade == -1) {
+			throw new OperationNotSupportedException("Tentativa de atualizar vencimento de unidade, mas tarefa não tem!");
+		}
+
+		this.vencimentoUnidade += unidade + regraUnidade;
+		return this.vencimentoUnidade;
 	}
 
 	public LocalDate getDataUltimaManutencao() {
