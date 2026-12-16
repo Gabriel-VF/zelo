@@ -1,5 +1,7 @@
 package com.gabriel_vf.Models;
 
+import com.gabriel_vf.Context;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -87,8 +89,8 @@ public class Prestador {
 	private boolean favorito;
 
 
-	public double calcularDistancia(double lat, double lon) {
-		return haversine(latitude, longitude, lat, lon);
+	public double calcularDistancia() {
+		return haversine(latitude, longitude, Context.lat, Context.lon);
 	}
 
 	// Credito: geeksforgeeks
