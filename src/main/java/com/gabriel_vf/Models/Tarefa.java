@@ -250,4 +250,12 @@ public static class Builder {
 			return tarefa;
 		}
 	}
+
+public Bem getBem() {
+	return bem;
+}
+
+public void setBem(Bem bem) {
+	this.bem = bem;
+}
 }

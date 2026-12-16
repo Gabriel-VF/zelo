@@ -20,5 +20,9 @@ public class TarefaFacade implements Facade<Tarefa> {
 		return em.find(Tarefa.class, id);
 	}
 
+	public Tarefa find(String nome) {
+		return em.find(Tarefa.class, em.createNativeQuery("SELECT * FROM tarefa WHERE nome = " + nome, Tarefa.class).getFirstResult());
+	}
+
 
 }
