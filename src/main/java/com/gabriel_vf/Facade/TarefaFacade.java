@@ -49,5 +49,5 @@ public class TarefaFacade implements Facade<Tarefa> {
 						t.getRegraUnidade(),
 						t.getBem().getNome()));
 
-	} // -5.994930241616725, -40.29308559676611
+	}
 }

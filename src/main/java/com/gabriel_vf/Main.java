@@ -337,13 +337,13 @@ public class Main {
         System.out.println("Nome (opcional; Enter para ignorar):");
         texto = lerTexto();
         if (texto != null && !texto.isEmpty()) {
-            sql += " AND nome = " + texto;
+            sql += " AND nome = \'" + texto + "\'";
             texto = null;
         }
         System.out.println("Categoria (opcional; Enter para ignorar):");
         texto = lerTexto();
         if (texto != null && !texto.isEmpty()) {
-            sql += " AND categoria = " + texto;
+            sql += " AND categoria = \'" + texto + "\'";
             texto = null;
         }
         System.out.println("Nota mínima (opcional; Enter para ignorar):");
