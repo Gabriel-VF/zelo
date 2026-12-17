@@ -3,13 +3,13 @@ Zelo é um app que te ajuda a manter conta da manutenção de bens em geral. Voc
 
 # Compilando Zelo
 1. Crie um banco de dados **PostgreSQL** chamado **zelo**
-2. Vá em [persistence.xml](src/main/resources/META-INF/persistence.xml) e modifique as propriedades para ser usuário e senha:
+2. Vá em [persistence.xml](src/main/resources/META-INF/persistence.xml) e modifique as propriedades para seu usuário e senha:
 ```
 	<property name="jakarta.persistence.jdbc.user" value="postgres"/>	
 	<property name="jakarta.persistence.jdbc.password" value="123456"/>
 ```
 
-3. O código pode ser executado do vscode, apenas executando o arquivo Main.java após configuração
+3. O código pode ser executado do vscode, apenas execute o arquivo Main.java após configuração
 
 ---
 ## Padrões implementados
