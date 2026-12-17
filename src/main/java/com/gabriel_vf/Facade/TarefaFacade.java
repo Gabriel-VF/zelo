@@ -43,11 +43,11 @@ public class TarefaFacade implements Facade<Tarefa> {
 		}
 		String format = "Tarefa: %s\n\tStatus: %s\n\tVencimento (data) em: %s (%s dias)\n\tA cada: %s dias\n\tUnidade atual: %s\n\tVencimento (unidade) em: %s (faltam %s)\n\tA cada: %s unidades\n\tRelativo ao bem: %s\n";
 		System.out.println(
-				String.format(format, t.getNome(), t.avaliar().toString(), t.getDataVencimento(), t.getRegraDias(),
-						diferencaTemporal, t.getUnidade(), t.getVencimentoUnidade(),
+				String.format(format, t.getNome(), t.avaliar().toString(), t.getDataVencimento(), diferencaTemporal,
+						t.getRegraDias(), t.getUnidade(), t.getVencimentoUnidade(),
 						t.getVencimentoUnidade() - t.getUnidade(),
 						t.getRegraUnidade(),
 						t.getBem().getNome()));
 
-	}
+	} // -5.994930241616725, -40.29308559676611
 }
