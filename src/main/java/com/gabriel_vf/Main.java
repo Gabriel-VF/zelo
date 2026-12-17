@@ -138,6 +138,7 @@ public class Main {
     }
 
     private static void cadastrarTarefa() throws TarefaInvalidaException {
+        tarefa = new Tarefa();
         System.out.println("Informe o bem ao qual a tarefa pertence:");
         listarBens();
         tarefa.setBem(em.find(Bem.class, lerInt()));
