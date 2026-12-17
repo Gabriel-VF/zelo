@@ -519,10 +519,4 @@ public class Main {
         System.out.print(" > ");
         return scanner.nextLine().trim();
     }
-
-    private static void mostrarPlaceholder(String operacao) {
-        System.out.println("[TODO] " + operacao + " ainda precisa ser conectado ao serviço correspondente.");
-        System.out.println("Pressione Enter para continuar.");
-        lerTexto();
-    }
 }
