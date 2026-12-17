@@ -19,7 +19,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
 
 @Entity
 @Table(name = "tarefa")
@@ -29,15 +28,20 @@ public class Tarefa {
 	private int id;
 	@Column(nullable = false)
 	private String nome;
-	private double unidade = 0;
+	private Double unidade;
+	@Column(nullable = true)
 	private LocalDate dataVencimento;
-	private int regraDias;
-	private double regraUnidade;
-	@Transient
+	@Column(nullable = true)
+	private Integer regraDias;
+	@Column(nullable = true)
+	private Double regraUnidade;
 	private String nomeUnidade; // Ex: km ou m
-	private double vencimentoUnidade;
+	@Column(nullable = true)
+	private Double vencimentoUnidade;
+	@Column(nullable = true)
 	private LocalDate dataUltimaManutencao;
-	private double unidadeUltimaManutencao;
+	@Column(nullable = true)
+	private Double unidadeUltimaManutencao;
 	@ManyToOne()
 	@JoinColumn(name = "bem_id")
 	private Bem bem;
@@ -63,6 +67,9 @@ public class Tarefa {
 	}
 
 	public double getUnidade() {
+		if (unidade == null) {
+			return 0;
+		}
 		return unidade;
 	}
 
@@ -78,31 +85,40 @@ public class Tarefa {
 		this.dataVencimento = vencimentoData;
 	}
 
-	public double getVencimentoUnidade() {
+	public Double getVencimentoUnidade() {
+		if (this.vencimentoUnidade == null) {
+			return 0.0;
+		}
 		return vencimentoUnidade;
 	}
 
-	public void setVencimentoUnidade(double vencimentoUnidade) {
+	public void setVencimentoUnidade(Double vencimentoUnidade) {
 		this.vencimentoUnidade = vencimentoUnidade;
 	}
 
-	public double getRegraUnidade() {
+	public Double getRegraUnidade() {
 		return regraUnidade;
 	}
 
-	public void setRegraUnidade(double regraUnidade) {
+	public void setRegraUnidade(Double regraUnidade) {
 		this.regraUnidade = regraUnidade;
 	}
 
-	public int getRegraDias() {
+	public Integer getRegraDias() {
+		if (regraDias == null) {
+			return 0;
+		}
 		return regraDias;
 	}
 
-	public void setRegraDias(int regraData) {
-		this.regraDias = regraData;
+	public void setRegraDias(Integer regraDias) {
+		this.regraDias = regraDias;
 	}
 
 	public String getNomeUnidade() {
+		if (nomeUnidade == null || nomeUnidade.isEmpty()) {
+			return "";
+		}
 		return nomeUnidade;
 	}
 
@@ -114,31 +130,31 @@ public class Tarefa {
 		this.dataUltimaManutencao = dataUltimaManutencao;
 	}
 
-	public double getUnidadeUltimaManutencao() {
+	public Double getUnidadeUltimaManutencao() {
 		return unidadeUltimaManutencao;
 	}
 
-	public void setUnidadeUltimaManutencao(double unidadeUltimaManutencao) {
+	public void setUnidadeUltimaManutencao(Double unidadeUltimaManutencao) {
 		this.unidadeUltimaManutencao = unidadeUltimaManutencao;
 	}
 
-	public LocalDate updateDataVencimento() throws OperationNotSupportedException {
+	public void updateDataVencimento() throws OperationNotSupportedException {
 		if (this.dataVencimento == null) {
-			throw new OperationNotSupportedException(
-					"Tentativa de atualizar data de vencimento, mas tarefa não tem uma!");
+			return;
 		}
 		this.dataVencimento = LocalDate.now().plusDays(regraDias);
-		this.setVencimentoUnidade(regraUnidade);
-		return this.dataVencimento;
+		this.dataUltimaManutencao = LocalDate.now();
+		System.out.println("Data de vencimento ajustada para " + regraDias + " dias a partir de hoje");
 	}
 
-	public double updateVencimentoUnidade() throws OperationNotSupportedException {
-		if (this.unidade == -1) {
-			throw new OperationNotSupportedException("Tentativa de atualizar vencimento de unidade, mas tarefa não tem!");
+	public void updateVencimentoUnidade() throws OperationNotSupportedException {
+		if (this.regraUnidade == null || this.regraUnidade == 0) {
+			return;
 		}
-
-		this.vencimentoUnidade += unidade + regraUnidade;
-		return this.vencimentoUnidade;
+		
+		System.out.println("Vencimento de unidade ajustado para +" + regraUnidade + " a partir do valor atual");
+		this.vencimentoUnidade = unidade + regraUnidade;
+		this.unidadeUltimaManutencao = unidade;
 	}
 
 	public LocalDate getDataUltimaManutencao() {
@@ -146,15 +162,15 @@ public class Tarefa {
 	}
 
 	public VencimentoStrategy getVencimentoStrategy() throws TarefaInvalidaException {
-		if (this.unidade != -1 && this.dataVencimento != null) {
+		if (this.regraUnidade != null && this.regraUnidade != 0 && this.regraDias != null && this.regraDias != 0) {
 			return new VencimentoPorUnidadeETempo(regraDias);
 		}
 
-		if (this.dataVencimento != null) {
+		if (this.regraDias != null && this.regraDias != 0) {
 			return new VencimentoPorTempo();
 		}
 
-		if (this.unidade == -1) {
+		if (this.regraUnidade == null && this.regraDias == null) {
 			throw new TarefaInvalidaException("Tarefa não tem nenhum vencimento");
 		}
 
@@ -166,17 +182,17 @@ public class Tarefa {
 				new UltimaManutencao(this.getDataUltimaManutencao(), getUnidadeUltimaManutencao()));
 	}
 
-public static class Builder {
+	public static class Builder {
 		private int id;
 		private String nome;
 		private double unidade = 0;
 		private LocalDate dataVencimento;
 		private int regraDias;
-		private double regraUnidade;
+		private Double regraUnidade;
 		private String nomeUnidade;
-		private double vencimentoUnidade;
+		private Double vencimentoUnidade;
 		private LocalDate dataUltimaManutencao;
-		private double unidadeUltimaManutencao;
+		private Double unidadeUltimaManutencao;
 
 		public Builder id(int id) {
 			this.id = id;
@@ -188,7 +204,7 @@ public static class Builder {
 			return this;
 		}
 
-		public Builder unidade(double unidade) {
+		public Builder unidade(Double unidade) {
 			this.unidade = unidade;
 			return this;
 		}
@@ -198,12 +214,12 @@ public static class Builder {
 			return this;
 		}
 
-		public Builder regraDias(int regraDias) {
+		public Builder regraDias(Integer regraDias) {
 			this.regraDias = regraDias;
 			return this;
 		}
 
-		public Builder regraUnidade(double regraUnidade) {
+		public Builder regraUnidade(Double regraUnidade) {
 			this.regraUnidade = regraUnidade;
 			return this;
 		}
@@ -213,7 +229,7 @@ public static class Builder {
 			return this;
 		}
 
-		public Builder vencimentoUnidade(double vencimentoUnidade) {
+		public Builder vencimentoUnidade(Double vencimentoUnidade) {
 			this.vencimentoUnidade = vencimentoUnidade;
 			return this;
 		}
@@ -223,7 +239,7 @@ public static class Builder {
 			return this;
 		}
 
-		public Builder unidadeUltimaManutencao(double unidadeUltimaManutencao) {
+		public Builder unidadeUltimaManutencao(Double unidadeUltimaManutencao) {
 			this.unidadeUltimaManutencao = unidadeUltimaManutencao;
 			return this;
 		}
@@ -251,11 +267,11 @@ public static class Builder {
 		}
 	}
 
-public Bem getBem() {
-	return bem;
-}
+	public Bem getBem() {
+		return bem;
+	}
 
-public void setBem(Bem bem) {
-	this.bem = bem;
-}
+	public void setBem(Bem bem) {
+		this.bem = bem;
+	}
 }

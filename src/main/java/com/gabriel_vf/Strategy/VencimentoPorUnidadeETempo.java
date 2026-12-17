@@ -14,12 +14,18 @@ public class VencimentoPorUnidadeETempo extends VencimentoStrategy {
 
 	@Override
 	public StatusVencimento avaliar(Tarefa t, UltimaManutencao um) {
-		
-		if (t.getUnidade() > um.unidade() + regraVencimento) {
+
+		if (t.getUnidade() > t.getVencimentoUnidade()) {
 			return StatusVencimento.VENCIDO;
 		}
 		if (LocalDate.now().isAfter(t.getDataVencimento())) {
 			return StatusVencimento.VENCIDO;
+		}
+		if (LocalDate.now().plusDays(7).isAfter(t.getDataVencimento())) {
+			return StatusVencimento.PROXIMA;
+		}
+		if (t.getUnidade() + t.getRegraUnidade() / 2 > t.getVencimentoUnidade()) {
+			return StatusVencimento.PROXIMA;
 		}
 
 		return StatusVencimento.EM_DIA;

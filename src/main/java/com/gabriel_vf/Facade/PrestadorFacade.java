@@ -5,7 +5,6 @@ import java.util.Comparator;
 import java.util.List;
 
 import com.gabriel_vf.DatabaseConnection;
-import com.gabriel_vf.Models.Bem;
 import com.gabriel_vf.Models.Prestador;
 
 import jakarta.persistence.EntityManager;
@@ -13,7 +12,6 @@ import jakarta.persistence.EntityManager;
 public class PrestadorFacade implements Facade<Prestador> {
 	private static EntityManager em = DatabaseConnection.getEntityManager();
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<Prestador> getAll() {
 		return em.createNativeQuery("SELECT * FROM prestador", Prestador.class).getResultList();
@@ -23,6 +21,11 @@ public class PrestadorFacade implements Facade<Prestador> {
 	@Override
 	public Prestador find(int id) {
 		return em.find(Prestador.class, id);
+	}
+
+	public Prestador find(String nome) {
+		return em.find(Prestador.class,
+				em.createNativeQuery("SELECT * FROM prestador WHERE nome = " + nome, Prestador.class).getFirstResult());
 	}
 
 	public List<Prestador> sortMaisProximo() {
@@ -51,7 +54,6 @@ public class PrestadorFacade implements Facade<Prestador> {
 		return l;
 	}
 
-	@SuppressWarnings("unchecked")
 	public List<Prestador> sortNomes() {
 		return em.createNativeQuery("SELECT * FROM prestador ORDER BY nome", Prestador.class).getResultList();
 	}
@@ -60,6 +62,9 @@ public class PrestadorFacade implements Facade<Prestador> {
 		List<Prestador> l = getAll();
 		List<Prestador> prestadoresProximos = new ArrayList<>();
 		for (Prestador p : l) {
+			if (p.calcularDistancia() == null) {
+				continue;
+			}
 			if (p.calcularDistancia() <= raioMaximo) {
 				prestadoresProximos.add(p);
 			}
@@ -68,11 +73,15 @@ public class PrestadorFacade implements Facade<Prestador> {
 		return prestadoresProximos;
 	}
 
+	public List<Prestador> getPrestadoresFavoritos() {
+		return em.createNativeQuery("SELECT * FROM prestador WHERE favorito = TRUE", Prestador.class).getResultList();
+	}
+
 	@Override
 	public void listar() {
 		List<Prestador> l = getAll();
 		for (int i = 0; i < l.size(); i++) {
-			System.out.println("  > Tarefa " + i + ": " + l.get(i));
+			System.out.println("| Prestador[" + l.get(i).getId() + "]: " + l.get(i).getNome());
 		}
 	}
 }

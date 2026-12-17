@@ -1,6 +1,5 @@
 package com.gabriel_vf.Facade;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import com.gabriel_vf.DatabaseConnection;
@@ -26,7 +25,7 @@ public class BemFacade implements Facade<Bem> {
 	public void listar() {
 		List<Bem> l = getAll();
 		for (int i = 0; i < l.size(); i++) {
-			System.out.println("  > Bem " + i + ": " + l.get(i));
+			System.out.println("| Bem[" + l.get(i).getId() + "]: " + l.get(i).getNome());
 		}
 	}
 }

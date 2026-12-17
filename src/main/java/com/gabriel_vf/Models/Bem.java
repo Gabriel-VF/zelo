@@ -24,7 +24,6 @@ public class Bem {
 	private String local;
 	@Column(unique = true, nullable = true)
 	private String placa;
-	private double quilometragem;
 
 	public int getId() {
 		return id;
@@ -64,13 +63,5 @@ public class Bem {
 
 	public void setPlaca(String placa) {
 		this.placa = placa;
-	}
-
-	public double getQuilometragem() {
-		return quilometragem;
-	}
-
-	public void setQuilometragem(double quilometragem) {
-		this.quilometragem = quilometragem;
 	}
 }

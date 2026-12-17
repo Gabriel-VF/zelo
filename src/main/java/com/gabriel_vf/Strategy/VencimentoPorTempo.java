@@ -13,6 +13,10 @@ public class VencimentoPorTempo extends VencimentoStrategy {
 			return StatusVencimento.VENCIDO;
 		}
 
+		if (LocalDate.now().plusDays(7).isAfter(t.getDataVencimento())) {
+			return StatusVencimento.PROXIMA;
+		}
+
 		return StatusVencimento.EM_DIA;
 	}
 	

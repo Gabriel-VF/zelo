@@ -11,6 +11,10 @@ public class VencimentoPorUnidade extends VencimentoStrategy {
 			return StatusVencimento.VENCIDO;
 		}
 
+		if (t.getUnidade() + t.getRegraUnidade() / 2 > t.getVencimentoUnidade()) {
+			return StatusVencimento.PROXIMA;
+		}
+
 		return StatusVencimento.EM_DIA;
 	}
 
